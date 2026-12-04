@@ -10,7 +10,7 @@ import re
 import sys
 from collections import Counter
 
-from build_pages import GOC, MOI, PAGES, read
+from build_pages import GOC, MOI, OVERRIDE_RE, PAGES, read
 
 # Removed on purpose (user request, 2026-10-25): "Hình ảnh sản phẩm từ website chính thức của các hãng."
 ALLOWED_MISSING = {"i18n": {("prod.gallery.note", "Hình ảnh sản phẩm từ website chính thức của các hãng.")}}
@@ -56,6 +56,9 @@ def main():
         old = read(GOC, page["path"], "index.html")
         new = read(MOI, page["path"], "index.html")
         old_view, new_view = view_of(old, route), ADDED_BLOCK.sub("", view_of(new, route))
+        # Headline/lead of Nội thất and Thiết bị were rewritten on purpose (2026-12-04, user request),
+        # see COPY_OVERRIDES in build_pages.py; leave them out of the comparison.
+        old_view, new_view = OVERRIDE_RE.sub("", old_view), OVERRIDE_RE.sub("", new_view)
         problems = []
         for name, pattern in CHECKS.items():
             a = Counter(normalize(name, m) for m in re.findall(pattern, old_view, re.S))

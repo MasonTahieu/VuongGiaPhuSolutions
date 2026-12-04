@@ -20,7 +20,7 @@ window.I18N_EN = {
   'crumb.aria': 'Breadcrumb',
 
   // Home
-  'home.title': 'A home <span class="text-grad">you love</span>, Vuong Gia Phu <span class="text-grad">takes care</span>',
+  'home.title': '<span class="eyebrow hero-kicker">Interior &amp; equipment in Dong Xoai, Dong Nai</span>A home <span class="text-grad">you love</span>, Vuong Gia Phu <span class="text-grad">takes care</span>',
   'home.lead': 'We partner with businesses and families through two end-to-end solution lines: technology – software – AI, and interior design – construction – equipment.',
   'home.fields.eyebrow': 'What we do',
   'home.fields.title': 'Two strengths, one commitment to quality',
@@ -50,8 +50,8 @@ window.I18N_EN = {
   'home.why4.d': 'Dedicated warranty, maintenance and technical support to keep everything running smoothly.',
 
   // Technology
-  'tech.title': 'Technology that fits your needs, <span class="text-grad">growth</span> that lasts',
-  'tech.lead': 'From idea to a product in real use: we build software, advise on technology architecture, lead digital transformation and bring AI into your team\'s daily work.',
+  'tech.title': 'Software, digital transformation and AI <span class="text-grad">built around your processes</span>',
+  'tech.lead': 'A complete technology service for businesses: from understanding your needs and proposing a solution to development, rollout and ongoing support. Websites, apps, management software and AI tools are all built around the way you actually work.',
   'tech.cta': 'Get a free consultation',
   'tech.services.eyebrow': 'Services',
   'tech.services.title': 'How can we help you?',
@@ -83,8 +83,8 @@ window.I18N_EN = {
   'cta.contactNow': 'Contact us',
 
   // Interior
-  'int.title': '<span class="text-grad">Beautiful</span>, comfortable &amp; <span class="text-grad">energy-efficient</span> spaces',
-  'int.lead': 'Turnkey interior design and fit-out, plus supply and installation of genuine equipment – from bathrooms and kitchens to lighting systems and solar power.',
+  'int.title': '<span class="text-grad">Turnkey</span> interior design and fit-out in <span class="text-grad">Dong Xoai</span>',
+  'int.lead': 'We provide turnkey solutions for kitchens, bedrooms and bathrooms: from drawing the plans and completing the build to installing genuine equipment. We commit to a transparent quote from the start and one point of contact throughout the project.',
   'int.cta': 'Book a site survey',
   'int.services.eyebrow': 'Services &amp; products',
   'int.services.title': 'Everything for your home and your project',
@@ -123,8 +123,8 @@ window.I18N_EN = {
   'int.band.text': 'Contact us for a site survey and a tailored proposal.',
 
   // Products & brands
-  'prod.title': 'Sanitary ware, electrical equipment, <span class="text-grad">solar water heating</span> &amp; <span class="text-grad">smart home</span>',
-  'prod.lead': 'Vuong Gia Phu advises on, supplies and installs equipment from trusted Vietnamese and international brands for homes, apartments, offices and projects in Dong Xoai (formerly Binh Phuoc) and across Dong Nai province.',
+  'prod.title': '<span class="text-grad">Genuine</span> sanitary ware and electrical equipment, <span class="text-grad">installed at your place</span>',
+  'prod.lead': 'A complete service, from advice on choosing the right models for your house, apartment or project to delivery and installation at your place in Dong Xoai and the surrounding area.',
   'prod.jump': 'Product categories',
   'prod.types': 'Typical products',
   'prod.brands': 'Brands',
@@ -178,6 +178,9 @@ window.I18N_EN = {
   'prod.c5.i5': 'Motion, door, smoke and water-leak sensors',
   'prod.c5.i6': 'Smart hubs and automation scenes',
   'prod.gallery': 'Sample products',
+  'brand.more.title': 'Want to see more models?',
+  'brand.more.text': 'There are many more models. Message us on Zalo or call +84 963 345 099 for photos and advice.',
+  'brand.more.go': 'Message on Zalo',
   'prod.gallery.note': 'Product photos from the brands\' official websites.',
   'prod.svc.eyebrow': 'Included services',
   'prod.svc.title': 'From advice to installation, one point of contact',
@@ -224,8 +227,6 @@ window.I18N_EN = {
   'footer.tagline': 'Technology &amp; Interior Solutions',
   'footer.aria': 'Footer links',
   'footer.address': '951 Ton Duc Thang St., Quarter 1, Dong Xoai Ward, Dong Nai City',
-  'fab.zalo': 'Chat on Zalo',
-  'fab.phone': 'Call +84 963 345 099',
   'fab.top': 'Back to top',
 
   // Used from main.js
