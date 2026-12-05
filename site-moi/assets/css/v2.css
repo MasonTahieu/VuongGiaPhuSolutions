@@ -31,6 +31,7 @@
   --red: #a4432c;
 
   --grad: linear-gradient(135deg, #a4432c 0%, #7e3121 100%);
+  --zalo: #0068ff;
   --grad-text: linear-gradient(100deg, #a4432c 0%, #7e3121 100%);
 
   --radius-lg: 28px;
@@ -423,8 +424,22 @@ html.i18n-pending body { visibility: hidden; }
   background: rgba(164, 67, 44, .1); color: var(--copper);
 }
 .category-icon .icon { width: 22px; height: 22px; }
-.category-title h2 { margin: 0; }
+.category-title h2 { margin: 0; max-width: 44rem; text-wrap: balance; }
 .category-head > p { margin: 0; color: var(--muted); max-width: 64ch; font-size: 1.02rem; line-height: 1.7; }
+/* Desktop: heading left, description right, bottoms aligned (chosen A, 2026-12-05), same idea as .section-head-split;
+   tablet and phone keep them stacked */
+@media (min-width: 1025px) {
+  .category-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 80px); align-items: end; }
+  .category-title h2 { max-width: none; font-size: clamp(2rem, 3.2vw, 2.65rem); }
+  .category-head > p { max-width: none; }
+}
+/* Wide screens: the icon hangs in the left margin beside the first line of the heading, so the heading keeps
+   the same left edge as the label and cards below (2026-12-05). Needs ~70px of margin, hence 1360px up. */
+@media (min-width: 1360px) {
+  .category-title { position: relative; }
+  .category-icon { position: absolute; right: calc(100% + 20px); top: 0; width: 48px; height: 48px; }
+  .category-icon .icon { width: 24px; height: 24px; }
+}
 
 /* Sample products: one horizontal row per category, scrolls sideways when there are more than fit */
 .gallery-grid {
@@ -483,6 +498,7 @@ html.i18n-pending body { visibility: hidden; }
 .section-dark .svc-icon { background: rgba(235, 165, 143, .12); color: var(--copper-light); }
 .section-dark .svc h3 { color: #fff; }
 .section-dark .svc p { color: var(--on-night-muted); }
+.section-dark .section-head-split > p { color: var(--on-night-muted); }
 .section-dark + .section { padding-top: clamp(72px, 9vw, 120px); }
 
 .faq-layout { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
@@ -659,6 +675,8 @@ a.contact-item:hover { background: rgba(255, 255, 255, .07); border-color: rgba(
 }
 .fab:hover { transform: scale(1.08); color: #fff; }
 .fab .icon { width: 22px; height: 22px; }
+.fab-zalo { background: var(--zalo); }
+.fab-phone { background: var(--grad); }
 .fab-top { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .fab-top:hover { color: var(--ink); }
 
@@ -875,7 +893,7 @@ a.contact-item:hover { background: rgba(255, 255, 255, .07); border-color: rgba(
   .brand-name { font-size: .82rem; letter-spacing: .04em; }
   .brand-sub { font-size: .75rem; letter-spacing: .2em; }
   .header-actions { gap: 6px; }
-  .lang-switch button { padding: 0 .55em; min-width: 36px; }
+  .lang-switch button { padding: 0 .55em; min-width: 40px; } /* 4.3: 40px wide, 44px tall tap area with ::before */
   .nav-toggle { width: 40px; height: 40px; }
   .contact-main { padding: 28px 20px; }
 }
@@ -1070,3 +1088,44 @@ a.contact-item:hover strong { text-decoration: underline; text-underline-offset:
 }
 @media (prefers-reduced-motion: reduce) { .product-more:hover .pm-go .icon { transform: none; } }
 
+/* Thiết bị: from tablet up, 4 cards per row that wrap (all samples visible, no blank right side);
+   the contact tile takes the last 2 slots when a row is half full. Phones keep the sideways scroller. */
+@media (min-width: 761px) {
+  .cat-gallery { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; }
+  .cat-gallery .product-more { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  .cat-gallery .product-more { grid-column: span 2; padding: 18px; }
+}
+
+/* ---------- Layout audit fixes (2026-12-05) ---------- */
+/* 1.1 Service cards: rows no longer stretch, and the heading row is tall enough for two lines,
+   so every description in a row starts at the same height */
+@media (min-width: 761px) {
+  .svc { align-content: start; grid-template-rows: minmax(3.6rem, auto) auto; }
+}
+/* 1.2 Footer rule spans the content width, not the container padding */
+.footer-bottom { border-top: 0; padding-top: 0; }
+.footer-bottom p { border-top: 1px solid var(--night-line); padding-top: 20px; }
+/* 1.3 Last process step reaches the right content edge */
+.step:last-child { padding-right: 0; }
+/* 2.1 Contact block → footer: one gap instead of section padding + footer margin stacked */
+.contact { padding-bottom: clamp(48px, 5vw, 72px); }
+/* 2.2 Subpage hero followed by a section on the same background: no double gap */
+.page-hero + .section:not(.section-sand) { padding-top: clamp(32px, 4vw, 56px); }
+/* 3.1 The black Aqara hub reads lighter in the homepage mosaic */
+.hero-mosaic img[src*="aqara-hub-m3"] { inset: 18% 22% 30%; width: 56%; height: 52%; }
+/* 3.2 The band before the contact block steps back, so the contact block is the one call to action */
+.cta-band { background: var(--sand); color: var(--ink-2); border: 1px solid var(--line); }
+.cta-band h2 { color: var(--ink); }
+.cta-band .btn-light { background: var(--grad); color: #fff; box-shadow: var(--shadow-sm); }
+.cta-band .btn-light:hover { color: #fff; }
+/* 3.4 Brand strip: logo marks that are only a small symbol get more height, very heavy wordmarks less */
+.marquee-track img[alt="Tân Á Đại Thành"], .marquee-track img[alt="Hoa Sen"] { height: 36px; }
+.marquee-track img[alt="Enic"] { height: 22px; }
+@media (max-width: 760px) {
+  /* 4.1 Snap scrollers keep the 16px page margin on the first card */
+  .cats { scroll-padding-inline: 16px; }
+  /* 4.2 Section buttons stop short of the floating Zalo/Call buttons */
+  .section-cta .btn { width: auto; max-width: calc(100% - 64px); }
+}

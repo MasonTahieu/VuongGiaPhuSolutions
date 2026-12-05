@@ -331,7 +331,10 @@ def build_products_view(page, view):
         types_key, types_title, _, types_items = c["types"]
         side_key, side_title, side_class, side_items = c["side"]
         side_class = "cat-styles" if "brands-soft" in side_class else "cat-brands"
-        figures = "\n".join("              " + f for f in c["figures"])
+        # Thiết bị: 4 cards per row on desktop/tablet; when the last row is half full (2 or 6 products)
+        # the contact tile fills it (2026-12-05, user said the 4-product rows left a blank on the right)
+        figs = c["figures"] + ([MORE_TILE] if len(c["figures"]) % 4 == 2 else [])
+        figures = "\n".join("              " + f for f in figs)
         cat_sections.append(f'''      <div class="section cat-section{' section-sand' if i % 2 == 0 else ''}">
         <div class="container">
           <article class="category" id="{c["id"]}" aria-labelledby="{c["labelled"]}">
@@ -344,7 +347,7 @@ def build_products_view(page, view):
             </header>
             <div class="gallery">
               <h3 class="label" data-i18n="{c["gallery_title"][0]}">{c["gallery_title"][1]}</h3>
-              <div class="gallery-grid">
+              <div class="gallery-grid cat-gallery">
 {figures}
               </div>
             </div>
@@ -468,11 +471,7 @@ def build_brand_view(page, view):
         figures = re.findall(r'<figure class="product">.*?</figure>', gallery.group(1), re.S)
         # Brand pages show only 1-2 sample photos; a contact tile fills the rest of the row (added 2026-12-04,
         # new content not in site-goc, English text in i18n-en.js under brand.more.*)
-        more = ('<a class="product-more" href="https://zalo.me/0963345099" target="_blank" rel="noopener">'
-                '<span class="pm-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>'
-                '<strong data-i18n="brand.more.title">Cần xem thêm mẫu?</strong>'
-                '<span data-i18n="brand.more.text">Còn nhiều mẫu khác. Nhắn Zalo hoặc gọi 0963.345.099 để được gửi hình và tư vấn.</span>'
-                '<span class="pm-go"><span data-i18n="brand.more.go">Nhắn Zalo</span> <svg class="icon"><use href="#i-arrow"/></svg></span></a>')
+        more = MORE_TILE
         gallery_html = ('\n            <div class="gallery">\n              %s\n              <div class="gallery-grid brand-gallery count-%d">\n%s\n              </div>\n            </div>'
                         % (g_title, len(figures), "\n".join("                " + f for f in figures + [more])))
 
@@ -588,6 +587,15 @@ def build_privacy_view(page, view):
 # Headlines rewritten at the user's request (2026-12-04): the original read like a generic list.
 # Only the on-page text changes; <title>, meta description and JSON-LD stay as in site-goc.
 # check_pages.py leaves these elements out of the comparison. English text: same keys in i18n-en.js.
+# "Cần xem thêm mẫu?" contact tile (new content not in site-goc, added 2026-12-04; English in i18n-en.js
+# under brand.more.*). Fills the empty slots after the sample products on brand pages and Thiết bị.
+MORE_TILE = ('<a class="product-more" href="https://zalo.me/0963345099" target="_blank" rel="noopener">'
+             '<span class="pm-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>'
+             '<strong data-i18n="brand.more.title">Cần xem thêm mẫu?</strong>'
+             '<span data-i18n="brand.more.text">Còn nhiều mẫu khác. Nhắn Zalo hoặc gọi 0963.345.099 để được gửi hình và tư vấn.</span>'
+             '<span class="pm-go"><span data-i18n="brand.more.go">Nhắn Zalo</span> <svg class="icon"><use href="#i-arrow"/></svg></span></a>')
+
+
 COPY_OVERRIDES = {
     "tech.title": 'Phần mềm, chuyển đổi số và AI <span class="text-grad">theo đúng quy trình</span> của <span class="text-grad">doanh nghiệp bạn</span>',
     "tech.lead": "Giải pháp công nghệ trọn gói cho doanh nghiệp: từ tìm hiểu nhu cầu, đề xuất giải pháp "
@@ -609,9 +617,31 @@ def apply_copy_overrides(view):
     return OVERRIDE_RE.sub(lambda m: m.group(1) + COPY_OVERRIDES[m.group(3)] + m.group(5), view)
 
 
+# Short descriptions beside section headings that had none (new copy, approved 2026-12-05;
+# English in i18n-en.js). Keyed by the heading's i18n key; inserted only where the head has no <p> yet.
+SECTION_LEADS = {
+    "int.services.title": ("int.services.lead", "Thiết kế, thi công, thiết bị phòng tắm, bếp, chiếu sáng, điện mặt trời và nhà thông minh – một đội ngũ lo trọn từ bản vẽ đến lắp đặt."),
+    "int.process.title": ("int.process.lead", "Mỗi bước đều có kết quả cụ thể: bản vẽ để bạn duyệt, dự toán chi tiết, giám sát khi thi công và bảo hành sau bàn giao."),
+    "tech.services.title": ("tech.services.lead", "Từ một website đến cả hệ thống quản trị, chúng tôi làm theo đúng quy trình của doanh nghiệp bạn và hỗ trợ vận hành lâu dài."),
+    "tech.process.title": ("tech.process.lead", "Bạn nắm rõ phạm vi, tiến độ và chi phí trước khi bắt đầu, xem demo định kỳ trong lúc làm và được hỗ trợ sau khi đưa vào sử dụng."),
+    "prod.svc.title": ("prod.svc.lead", "Bạn chỉ cần liên hệ một nơi: chọn mẫu, lắp đặt, hỗ trợ bảo hành theo chính sách hãng và xử lý sự cố về sau."),
+}
+LEAD_RE = re.compile(r'(<div class="section-head-split">\s*<div>\s*<h2 data-i18n="(%s)">.*?</h2>\s*</div>)(\s*</div>)'
+                     % "|".join(re.escape(k) for k in SECTION_LEADS), re.S)
+
+
+def add_section_leads(view):
+    def fix(m):
+        key, text = SECTION_LEADS[m.group(2)]
+        return m.group(1) + '\n            <p data-i18n="%s">%s</p>' % (key, text) + m.group(3)
+    return LEAD_RE.sub(fix, view)
+
+
 # Multi-word names that must not break across lines in page headlines ("Tân Á Đại / Thành" reads badly).
 # A no-break space is still whitespace to search engines and to check_pages.py.
 KEEP_TOGETHER = ["thiết bị điện", "Tân Á Đại Thành", "FPT Smart Home", "Sơn Hà", "Hoa Sen", "Rạng Đông", "Đồng Xoài", "Đồng Nai"]
+
+CAT_KEEP_TOGETHER = ["máy nước nóng", "năng lượng mặt trời", "dân dụng", "công trình", "nhà thông minh"]
 
 
 def keep_names_together(view):
@@ -620,7 +650,14 @@ def keep_names_together(view):
         for name in KEEP_TOGETHER:
             text = text.replace(name, name.replace(" ", "\u00a0"))
         return m.group(1) + text + m.group(3)
-    return re.sub(r'(<h1\b[^>]*>)(.*?)(</h1>)', fix, view, flags=re.S)
+    view = re.sub(r'(<h1\b[^>]*>)(.*?)(</h1>)', fix, view, flags=re.S)
+    # Thiết bị category headings wrap to two lines now; keep their product phrases whole (2026-12-05)
+    def fix_cat(m):
+        text = m.group(2)
+        for phrase in CAT_KEEP_TOGETHER:
+            text = text.replace(phrase, phrase.replace(" ", "\u00a0"))
+        return m.group(1) + text + m.group(3)
+    return re.sub(r'(<h2 id="cat\d-title"[^>]*>)(.*?)(</h2>)', fix_cat, view, flags=re.S)
 
 
 def build(page):
@@ -650,7 +687,7 @@ def build(page):
         body = body.replace(link, link + ' class="active" aria-current="page"', 1)
 
     view = between(original, "<!-- view:%s -->" % route, "<!-- /view:%s -->" % route)
-    new_view = keep_names_together(apply_copy_overrides(page["builder"](page, view)))
+    new_view = keep_names_together(add_section_leads(apply_copy_overrides(page["builder"](page, view))))
     a = body.index("<!-- view:trang-chu -->")
     b = body.index("<!-- /view:trang-chu -->")
     body = body[:a] + new_view + body[b:].replace("<!-- /view:trang-chu -->", "<!-- /view:%s -->" % route, 1)

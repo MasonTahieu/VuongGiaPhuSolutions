@@ -42,7 +42,12 @@ ADDED_BLOCK = re.compile(r'<!-- gallery -->.*?<!-- /gallery -->', re.S)
 
 
 def normalize(name, match):
-    return " ".join(match.split()) if name == "text" else match
+    if name == "text":
+        return " ".join(match.split())
+    if name == "i18n":
+        # no-break spaces that keep phrases together in headings (build_pages.py) count as plain spaces
+        return match[0], match[1].replace("\u00a0", " ")
+    return match
 
 
 def view_of(html, route):

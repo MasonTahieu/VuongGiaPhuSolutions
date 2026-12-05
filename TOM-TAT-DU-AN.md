@@ -1,6 +1,8 @@
 # Tóm tắt dự án – Thiết kế lại website Vương Gia Phú
 
-*Cập nhật: 28/10/2026*
+*Cập nhật: 05/12/2026*
+
+Đọc kèm: `PRODUCT.md` (khách hàng, mục đích, giọng văn) và `DESIGN.md` (hệ thống thiết kế: màu, chữ, khoảng cách, thành phần, mốc màn hình).
 
 ## 1. Mục tiêu
 
@@ -27,6 +29,7 @@
 | `tools/serve.py` | Chạy web trên máy: `python tools/serve.py 8090` |
 | `tools/subset_fonts.py` | Cắt gọn và tạo lại các file phông chữ |
 | `PRODUCT.md` | Mô tả sản phẩm, khách hàng, định vị (dùng cho công cụ thiết kế) |
+| `DESIGN.md` | Hệ thống thiết kế đang dùng: màu, chữ, khoảng cách, thành phần, mốc màn hình |
 | `xem-thu-mau-nen/` | Ảnh so sánh các phương án màu (chỉ để tham khảo, có thể xoá) |
 
 Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy lại `build_pages.py` rồi `check_pages.py`.
@@ -54,12 +57,13 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
 - **Nền:** "Đá greige", gồm nền trang `#f4f3f0`, dải nền các mục `#eae8e3`, viền `#dcd9d2`.
 - **Khối tối:** giữ đen ngả nâu `#1c1814` (quyết định 04/12/2026).
 - **Màu nhấn:** **đỏ gạch / đất nung**, chốt ngày 04/12/2026: `#a4432c` → `#7e3121` (chữ nhỏ dùng `#7e3121`, trên nền tối dùng `#eba58f`). Trước đó đã thử đồng, xanh rêu, xanh petrol, navy, đỏ đô, đỏ mận, đồng thau, xanh đá, xanh lục sẫm (ảnh so sánh trong `xem-thu-mau-nen/`).
-- **Những phần đã chuyển sang đen hoặc trắng theo yêu cầu:**
-  - Khối liên hệ cuối trang: trắng.
-  - Thẻ dịch vụ khi bấm hoặc rê chuột: đen.
+- **Màu của một số khối (hiện trạng, kiểm tra lại 05/12/2026):**
+  - Khối liên hệ cuối trang: nền tối `#1c1814`, ô biểu tượng điện thoại màu trắng.
+  - Thẻ dịch vụ khi bấm hoặc rê chuột: ô biểu tượng chuyển đen.
   - Số và chấm của quy trình 5 bước: đen.
-  - Bảng "Dịch vụ & sản phẩm" ở đầu trang con: trắng.
-  - Ô biểu tượng các mục trên trang Thiết bị & Thương hiệu: đen.
+  - Bảng danh mục ở đầu trang Nội thất, Công nghệ, Thiết bị: khung tối.
+  - Ô biểu tượng từng danh mục trên trang Thiết bị: nền đỏ gạch nhạt, biểu tượng đỏ gạch.
+  - Khối kêu gọi cuối trang con (`.cta-band`): nền cát `#eae8e3`, viền mảnh, chữ tối, nút đỏ gạch (đổi từ nền tối ngày 05/12/2026 để không tranh với khối liên hệ tối ngay bên dưới).
 - **Logo:** giữ nguyên màu đồng đỏ.
 
 **Bố cục**
@@ -69,10 +73,11 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
 - Ảnh đầu trang chủ: phòng ngủ master (ảnh công trình thật), thay cho hình logo.
 - Tên hãng và địa danh nhiều chữ trong tiêu đề trang không bị ngắt dòng (build_pages.py tự thêm khoảng trắng không ngắt).
 - Trang thương hiệu có ảnh mẫu (12/15 trang): sau 1–2 sản phẩm có thêm ô "Cần xem thêm mẫu?" dẫn sang Zalo (nội dung mới, có bản tiếng Anh `brand.more.*`, do build_pages.py tạo). INAX, Panasonic, Senko không có ảnh mẫu nên không có ô này.
+- Ảnh mẫu từng danh mục trên trang Thiết bị (05/12/2026): máy tính và tablet xếp 4 ô mỗi hàng, tự xuống hàng nên thấy đủ mẫu, không còn khoảng trống bên phải. Danh mục có 2 hoặc 6 mẫu (Đèn trang trí, Nhà thông minh) dùng ô "Cần xem thêm mẫu?" lấp nốt hàng cuối. Điện thoại vẫn vuốt ngang. Phần đầu mỗi danh mục trên máy tính (>1024px): tiêu đề bên trái, mô tả bên phải, căn đáy thẳng hàng (người dùng chọn phương án A, 05/12/2026); tablet và điện thoại vẫn xếp chồng. Từ 1360px trở lên, biểu tượng danh mục treo ra lề trái, ngang dòng đầu tiêu đề, để tiêu đề giữ chung mép trái với nhãn và thẻ bên dưới; màn hình hẹp hơn vẫn đặt biểu tượng trên tiêu đề. Tiêu đề dài tự xuống 2 dòng, không tách cụm như "máy nước nóng" (check_pages coi dấu cách không ngắt dòng là dấu cách thường). Ảnh Sơn Hà đã tách nền xám, ảnh Hoa Sen đã cắt viền đen bên trái (bản cũ ở scratchpad/backup-anh/bon-nuoc).
 - Tiêu đề lớn (H1) và đoạn mô tả đầu trang Nội thất, Thiết bị, Công nghệ được viết lại cho tự nhiên hơn (người dùng chọn phương án 2, 04/12/2026), nên cố ý khác site-goc: Nội thất "Thiết kế, thi công nội thất trọn gói tại Đồng Xoài"; Thiết bị "Thiết bị vệ sinh, thiết bị điện chính hãng, lắp tận nơi". Công nghệ cũng viết lại cùng giọng: "Phần mềm, chuyển đổi số và AI theo đúng quy trình của doanh nghiệp bạn". Nội dung nằm ở `COPY_OVERRIDES` trong build_pages.py, bản tiếng Anh ở `int.*`, `prod.*`, `tech.*` (title/lead) trong i18n-en.js; check_pages.py bỏ qua 6 phần này khi so sánh. <title>, meta description, JSON-LD giữ nguyên.
 - Ảnh sản phẩm đều nền trắng hoặc trong suốt. Ba ảnh bồn cầu Viglacera, chậu lavabo Viglacera, bồn cầu Enic E10 đã được tách nền (04/12/2026); ảnh gốc còn trong `site-goc/`.
 - Số điện thoại, email nằm trong câu: in đậm, gạch chân, vùng chạm khoảng 40px.
-- Bỏ 2 nút nổi Zalo, Gọi ở góc phải (theo yêu cầu, 04/12/2026); liên hệ qua nút trong trang và mục Liên hệ. Nút "Lên đầu trang" chỉ còn trên máy tính/tablet khi cuộn xuống, ẩn trên điện thoại. Link ở chân trang và đường dẫn "Trang chủ" có vùng chạm khoảng 44px.
+- Nút nổi góc phải: Zalo (zalo.me/0963345099) và Gọi. Đã bỏ ngày 04/12/2026, khôi phục lại ngày 05/12/2026 theo yêu cầu. Nút "Lên đầu trang" chỉ hiện trên máy tính/tablet khi cuộn xuống, ẩn trên điện thoại. Muốn bấm Zalo ra trang giới thiệu doanh nghiệp (kiểu TOTO) thì cần Zalo Official Account và thay link zalo.me/<mã OA>. Link ở chân trang và đường dẫn "Trang chủ" có vùng chạm khoảng 44px.
 - Logo các hãng đứng yên:
   - Máy tính: xếp lưới 8 + 7 hoặc 5 × 3.
   - Điện thoại: một hàng vuốt ngang.
@@ -99,6 +104,20 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
   - Kiểm tra nghĩa vụ đăng ký website và tên miền.
   - Xác nhận tên miền vuonggiaphu.com **đã được khai báo** với VNNIC (do PA Việt Nam báo cáo).
 - [x] **Xem thử từ xa:** chạy web tạm qua ngrok.
+- [x] **Tiêu đề và mô tả đầu trang** Nội thất, Thiết bị, Công nghệ viết lại; đầu trang Thiết bị đổi sang khung tối (04/12/2026).
+- [x] **Đẩy lên GitHub** nhánh `thiet-ke-do-gach` (04/12/2026).
+- [x] **05/12/2026:** khôi phục nút Zalo/Gọi; lưới ảnh mẫu trang Thiết bị 4 ô mỗi hàng; sửa ảnh Sơn Hà, Hoa Sen; viết `DESIGN.md`.
+- [x] **05/12/2026, sửa theo audit giao diện:**
+  - Thẻ dịch vụ: đoạn mô tả các thẻ thẳng hàng dù tiêu đề 1 hay 2 dòng.
+  - Chân trang: đường kẻ trên dòng bản quyền chỉ dài bằng nội dung, không tràn ra lề.
+  - Quy trình 5 bước: đường nối bước cuối dừng đúng mép phải nội dung.
+  - Bớt khoảng trống: khối liên hệ → chân trang (184px còn khoảng 136px), đầu trang con → mục đầu tiên.
+  - Khối kêu gọi cuối trang con đổi sang nền cát sáng.
+  - Logo hãng: Tân Á Đại Thành, Hoa Sen to hơn, Enic nhỏ lại cho đều mắt.
+  - Ảnh ghép trang chủ: hộp Aqara thu nhỏ trong ô cho cân với 3 ô kia.
+  - Ảnh 2 đèn Rạng Đông (ốp trần LN12, đèn bàn RL38): nền xám đổi thành trắng (bản cũ ở `scratchpad/backup-anh/den`).
+  - Điện thoại: thẻ danh mục trang chủ chừa lề 16px khi vuốt; nút ở khối kêu gọi không còn bị nút nổi che; nút VI/EN rộng 40px trên màn ≤380px.
+  - Thêm đoạn mô tả ngắn bên phải 6 tiêu đề mục trước đây chỉ có tiêu đề (bạn duyệt chữ 05/12/2026; bản nháp kèm nguồn trong `NHAP-MO-TA-DAU-MUC.md`). Trang chủ sửa trong `site-moi/index.html`; trang con thêm qua `SECTION_LEADS` trong `tools/build_pages.py`; tiếng Anh trong `i18n-en.js`.
 
 **Kết luận pháp lý:**
 - Với tính năng hiện tại (không đặt hàng, không bảng giá), website **không cần giấy phép** và **không cần thông báo với Bộ Công Thương**.
@@ -113,7 +132,10 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
    - Sửa Mục 6: bỏ "Google Fonts" và "Firebase Hosting" (không còn dùng).
    - Sửa Mục 4: câu "chủ động liên hệ được hiểu là đồng ý" (luật mới không chấp nhận đồng ý ngầm).
    - Ghi rõ thời hạn: phản hồi yêu cầu (2 ngày xác nhận; 10 / 15 / 20 ngày xử lý tuỳ loại) và báo cơ quan khi có sự cố trong 72 giờ.
-3. **Đưa `site-moi/` lên hosting thật**, thay cho bản đang chạy. Chưa có kho mã (repository) GitHub cho bản mới.
+3. **Đưa `site-moi/` lên hosting thật**, thay cho bản đang chạy (web thật vẫn là bản cũ).
+   - Kho mã GitHub: `MasonTahieu/VuongGiaPhuSolutions`. Bản mới nằm ở nhánh `thiet-ke-do-gach` (đẩy lên 04/12/2026), **chưa gộp vào `main`**.
+   - Các sửa ngày 05/12/2026 (khôi phục nút Zalo/Gọi, lưới ảnh mẫu trang Thiết bị, ảnh Sơn Hà và Hoa Sen, `DESIGN.md`, các sửa theo audit giao diện) **mới có trên máy, chưa đẩy lên GitHub**.
+   - Thư mục này trên máy không phải kho git: muốn đẩy lên thì chép sang một bản clone của kho rồi commit ở đó.
 4. **Thử trên iPhone thật** các thay đổi gần đây (màu, khối ảnh, trình xem ảnh, thanh menu).
 
 **Nên làm (không bắt buộc)**
@@ -127,10 +149,28 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
   - Cân nhắc chuyển chủ thể tên miền từ cá nhân (Tạ Văn Vương) sang công ty, qua PA Việt Nam.
   - Bật tự gia hạn; tên miền hết hạn **15/04/2027**.
 - **SEO:** rút gọn 7 tiêu đề / mô tả hơi dài (trang chủ, Nội thất, Thiết bị, Aqara, Sơn Hà, Tân Á Đại Thành, Viglacera). Đây là nội dung gốc nên cần bạn đồng ý trước khi sửa.
-- **Tài liệu thiết kế:** tạo file `DESIGN.md` ghi lại hệ thống thiết kế (màu, chữ, khoảng cách) để người sau dễ tiếp tục.
+- **SEO (rà soát 04/12/2026):**
+  - `sitemap.xml` vẫn ghi ngày sửa 22/10/2026, và file này không do công cụ tự tạo.
+  - Dữ liệu doanh nghiệp (JSON-LD LocalBusiness) chưa có toạ độ và giờ mở cửa; cần bạn cung cấp.
+  - Các trang thương hiệu giống nhau khoảng 77% về nội dung.
+  - Bản tiếng Anh chỉ hiện qua JavaScript nên công cụ tìm kiếm khó đọc.
+- **Zalo Official Account:** nếu Vương Gia Phú đăng ký tài khoản doanh nghiệp Zalo, thay link `zalo.me/0963345099` bằng link tài khoản đó để bấm Zalo ra trang giới thiệu doanh nghiệp (bạn để sau, 05/12/2026).
 - **Dọn thư mục `xem-thu-mau-nen/`** khi không cần ảnh so sánh nữa.
 
 ## 6. Cách xem web
 
 - **Trên máy:** chạy `python3 tools/serve.py 8090` (Mac) hoặc `python tools/serve.py 8090` (Windows), mở http://localhost:8090.
-- **Nếu trình duyệt còn hiện bản cũ:** nhấn Ctrl+F5.
+- **Nếu trình duyệt còn hiện bản cũ:** nhấn Ctrl+F5 (Mac: Cmd+Shift+R).
+
+## 7. Ghi chú cho người hoặc công cụ tiếp tục (review, sửa giao diện)
+
+- **Sửa ở đâu:** khung trang chủ `site-moi/index.html`, CSS `site-moi/assets/css/v2.css`, JS `site-moi/assets/js/main.js`, bản tiếng Anh `site-moi/assets/js/i18n-en.js`. 19 trang con **được tạo tự động** bởi `tools/build_pages.py`: sửa thẳng file HTML trang con sẽ bị ghi đè ở lần tạo sau.
+- **Không sửa `site-goc/`** (bản gốc, nguồn nội dung chuẩn).
+- **Sau mỗi lần sửa:**
+  1. `python3 tools/build_pages.py`
+  2. `python3 tools/check_pages.py`: phải ra 19 dòng OK.
+  3. `python3 tools/audit.py`: phải ra 0 lỗi.
+- **Giữ nguyên:** nội dung chữ, URL, `<title>`, meta description, JSON-LD. Không bịa thông tin (giá, số năm kinh nghiệm, đánh giá khách hàng, chứng nhận...).
+- **Chữ mới** phải có bản tiếng Anh (`data-i18n` + khoá trong `i18n-en.js`, hoặc `data-en`).
+- **Thử trên iPhone / Safari:** tránh xếp chồng nhiều lớp `backdrop-filter`, `filter`, `mask` trên điện thoại (từng gây trang trắng khi cuộn).
+- **Mốc màn hình cần xem:** 1440 (máy tính), 1024 và 820 (tablet), 375 (điện thoại), cả tiếng Việt và tiếng Anh.
