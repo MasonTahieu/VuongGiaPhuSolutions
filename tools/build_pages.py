@@ -48,7 +48,6 @@ def stamp_homepage():
 
 # Product photos are 800px but never shown wider than ~42vw on phones or ~230px on desktop:
 # offer the 500px copy (made by ffmpeg next to each photo) and let the browser pick.
-# The /thiet-bi/ hero collage is shown up to ~400px and loads first, so it keeps the full photo.
 PRODUCT_SIZES = "(max-width: 760px) 42vw, 230px"
 
 
@@ -59,10 +58,7 @@ def responsive_imgs(html):
         if "srcset=" in tag or not os.path.exists(os.path.join(MOI, *small.strip("/").split("/"))):
             return tag
         return tag.replace('src="%s"' % src, 'src="%s" srcset="%s 500w, %s 800w" sizes="%s"' % (src, small, src, PRODUCT_SIZES), 1)
-    parts = re.split(r'(<div class="hero-collage".*?</div>\s*</div>)', html, flags=re.S)
-    return "".join(part if part.startswith('<div class="hero-collage"') else
-                   re.sub(r'<img src="(/assets/img/products/[^"]+(?<!-500)\.webp)"[^>]*>', add, part)
-                   for part in parts)
+    return re.sub(r'<img src="(/assets/img/products/[^"]+(?<!-500)\.webp)"[^>]*>', add, html)
 
 
 def read(*parts):
@@ -278,13 +274,6 @@ def build_gallery(route):
 ''' % (t_key, title, l_key, lead, "\n".join(grid), row_html)
 
 
-CATEGORY_PHOTOS = {
-    "thiet-bi-ve-sinh": "thiet-bi-ve-sinh/toto-bon-cau-washlet-s7.webp",
-    "bon-nuoc-may-nuoc-nong": "bon-nuoc-may-nuoc-nong/tan-a-dai-thanh-may-nuoc-nong-nlmt.webp",
-    "thiet-bi-dien": "thiet-bi-dien/sino-aptomat-ps45n.webp",
-    "den-trang-tri": "den-trang-tri/rang-dong-den-ban-rl38.webp",
-    "nha-thong-minh": "nha-thong-minh/fpt-smart-home-cong-tac-athena.webp",
-}
 
 
 def build_products_view(page, view):
@@ -332,12 +321,10 @@ def build_products_view(page, view):
 
     assert len(jumps) == len(categories) == 5 and features and details, route
 
-    # Category cards show one product photo each (decorative: the category name is the link text)
     index_items = "\n".join(
-        '                <li><a href="#%s"><span class="page-index-thumb"><img src="/assets/img/products/%s" alt="" '
-        'width="800" height="800" loading="lazy" decoding="async"></span><svg class="icon"><use href="#%s"/></svg>'
+        '                <li><a href="#%s"><svg class="icon"><use href="#%s"/></svg>'
         '<span data-i18n="%s">%s</span><svg class="icon page-index-go"><use href="#i-arrow"/></svg></a></li>'
-        % (anchor, CATEGORY_PHOTOS[anchor], icon, key, text) for anchor, icon, key, text in jumps)
+        % (anchor, icon, key, text) for anchor, icon, key, text in jumps)
 
     cat_sections = []
     for i, c in enumerate(categories, 1):
@@ -387,7 +374,7 @@ def build_products_view(page, view):
     return f'''<!-- view:{route} -->
     <section class="view" data-view="{route}" aria-labelledby="{h1_id}">
 
-      <div class="page-hero page-hero-split">
+      <div class="page-hero">
         <div class="container page-hero-inner">
           <div class="page-hero-copy">
             {crumb}
@@ -397,11 +384,6 @@ def build_products_view(page, view):
               <a class="btn btn-primary" href="#lien-he"><span data-i18n="cta.contactNow">Liên hệ ngay</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
               <a class="btn btn-ghost" href="tel:+84963345099"><svg class="icon"><use href="#i-phone"/></svg> 0963.345.099</a>
             </div>
-          </div>
-          <div class="hero-collage" aria-hidden="true">
-            <div><img src="/assets/img/products/bon-nuoc-may-nuoc-nong/tan-a-dai-thanh-may-nuoc-nong-nlmt.webp" alt="" width="800" height="800"><span>Tân Á Đại Thành</span></div>
-            <div><img src="/assets/img/products/thiet-bi-ve-sinh/toto-bon-cau-washlet-s7.webp" alt="" width="800" height="800"><span>TOTO</span></div>
-            <div><img src="/assets/img/products/nha-thong-minh/aqara-hub-m3.webp" alt="" width="800" height="800"><span>Aqara</span></div>
           </div>
           <nav class="page-index" aria-labelledby="{route}-index-title">
             <p class="page-index-title" id="{route}-index-title" data-i18n="prod.jump">Danh mục sản phẩm</p>
@@ -484,8 +466,15 @@ def build_brand_view(page, view):
     if gallery:
         g_title = re.search(r'<h3 data-i18n="prod.gallery">[^<]*</h3>', gallery.group(1)).group(0).replace("<h3 ", '<h3 class="label" ', 1)
         figures = re.findall(r'<figure class="product">.*?</figure>', gallery.group(1), re.S)
-        gallery_html = ('\n            <div class="gallery">\n              %s\n              <div class="gallery-grid brand-gallery">\n%s\n              </div>\n            </div>'
-                        % (g_title, "\n".join("                " + f for f in figures)))
+        # Brand pages show only 1-2 sample photos; a contact tile fills the rest of the row (added 2026-12-04,
+        # new content not in site-goc, English text in i18n-en.js under brand.more.*)
+        more = ('<a class="product-more" href="https://zalo.me/0963345099" target="_blank" rel="noopener">'
+                '<span class="pm-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>'
+                '<strong data-i18n="brand.more.title">Cần xem thêm mẫu?</strong>'
+                '<span data-i18n="brand.more.text">Còn nhiều mẫu khác. Nhắn Zalo hoặc gọi 0963.345.099 để được gửi hình và tư vấn.</span>'
+                '<span class="pm-go"><span data-i18n="brand.more.go">Nhắn Zalo</span> <svg class="icon"><use href="#i-arrow"/></svg></span></a>')
+        gallery_html = ('\n            <div class="gallery">\n              %s\n              <div class="gallery-grid brand-gallery count-%d">\n%s\n              </div>\n            </div>'
+                        % (g_title, len(figures), "\n".join("                " + f for f in figures + [more])))
 
     why_h2, why_body = head_and_rest(why)
     reasons = re.findall(r'<li (data-en="[^"]*")>(.*?)</li>', why_body, re.S)
@@ -596,6 +585,44 @@ def build_privacy_view(page, view):
     '''
 
 
+# Headlines rewritten at the user's request (2026-12-04): the original read like a generic list.
+# Only the on-page text changes; <title>, meta description and JSON-LD stay as in site-goc.
+# check_pages.py leaves these elements out of the comparison. English text: same keys in i18n-en.js.
+COPY_OVERRIDES = {
+    "tech.title": 'Phần mềm, chuyển đổi số và AI <span class="text-grad">theo đúng quy trình</span> của <span class="text-grad">doanh nghiệp bạn</span>',
+    "tech.lead": "Giải pháp công nghệ trọn gói cho doanh nghiệp: từ tìm hiểu nhu cầu, đề xuất giải pháp "
+                 "đến phát triển, triển khai và hỗ trợ vận hành. Website, ứng dụng, phần mềm quản lý hay "
+                 "ứng dụng AI đều được xây dựng dựa trên quy trình thực tế của bạn.",
+    "int.title": 'Thiết kế, thi công nội thất <span class="text-grad">trọn gói</span> tại <span class="text-grad">Đồng Xoài</span>',
+    "int.lead": "Chúng tôi cung cấp giải pháp trọn gói cho không gian bếp, phòng ngủ và phòng tắm: "
+                "từ lên bản vẽ, thi công hoàn thiện đến lắp đặt thiết bị chính hãng. "
+                "Cam kết báo giá minh bạch ngay từ đầu cùng một đầu mối phụ trách xuyên suốt dự án.",
+    "prod.title": 'Thiết bị vệ sinh, thiết bị điện <span class="text-grad">chính hãng</span>, <span class="text-grad">lắp tận nơi</span>',
+    "prod.lead": "Giải pháp trọn gói từ tư vấn chọn mẫu phù hợp cho nhà ở, căn hộ hay công trình "
+                 "đến giao hàng, lắp đặt tận nơi tại Đồng\u00a0Xoài cũng như khắp khu vực lân cận.",
+}
+OVERRIDE_RE = re.compile(r'(<(h1|p)\b[^>]*\bdata-i18n="(%s)"[^>]*>)(.*?)(</\2>)'
+                         % "|".join(re.escape(k) for k in COPY_OVERRIDES), re.S)
+
+
+def apply_copy_overrides(view):
+    return OVERRIDE_RE.sub(lambda m: m.group(1) + COPY_OVERRIDES[m.group(3)] + m.group(5), view)
+
+
+# Multi-word names that must not break across lines in page headlines ("Tân Á Đại / Thành" reads badly).
+# A no-break space is still whitespace to search engines and to check_pages.py.
+KEEP_TOGETHER = ["thiết bị điện", "Tân Á Đại Thành", "FPT Smart Home", "Sơn Hà", "Hoa Sen", "Rạng Đông", "Đồng Xoài", "Đồng Nai"]
+
+
+def keep_names_together(view):
+    def fix(m):
+        text = m.group(2)
+        for name in KEEP_TOGETHER:
+            text = text.replace(name, name.replace(" ", "\u00a0"))
+        return m.group(1) + text + m.group(3)
+    return re.sub(r'(<h1\b[^>]*>)(.*?)(</h1>)', fix, view, flags=re.S)
+
+
 def build(page):
     original = read(GOC, page["path"], "index.html")
     shell = read(MOI, "index.html")
@@ -623,7 +650,7 @@ def build(page):
         body = body.replace(link, link + ' class="active" aria-current="page"', 1)
 
     view = between(original, "<!-- view:%s -->" % route, "<!-- /view:%s -->" % route)
-    new_view = page["builder"](page, view)
+    new_view = keep_names_together(apply_copy_overrides(page["builder"](page, view)))
     a = body.index("<!-- view:trang-chu -->")
     b = body.index("<!-- /view:trang-chu -->")
     body = body[:a] + new_view + body[b:].replace("<!-- /view:trang-chu -->", "<!-- /view:%s -->" % route, 1)

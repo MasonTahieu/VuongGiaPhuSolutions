@@ -52,7 +52,8 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
   - Tiêu đề mục: Playfair Display.
 - **Chữ nhấn trong tiêu đề:** đứng, cùng phông với tiêu đề, không nghiêng, màu chuyển sắc nhẹ.
 - **Nền:** "Đá greige", gồm nền trang `#f4f3f0`, dải nền các mục `#eae8e3`, viền `#dcd9d2`.
-- **Màu nhấn:** đang **thử đỏ đô** (`#a33340` → `#7a1f2b`). Phương án đã chốt trước đó là xanh petrol (`#2a7a80` → `#17565d`). Chưa quyết định cuối cùng (xem mục 5).
+- **Khối tối:** giữ đen ngả nâu `#1c1814` (quyết định 04/12/2026).
+- **Màu nhấn:** **đỏ gạch / đất nung**, chốt ngày 04/12/2026: `#a4432c` → `#7e3121` (chữ nhỏ dùng `#7e3121`, trên nền tối dùng `#eba58f`). Trước đó đã thử đồng, xanh rêu, xanh petrol, navy, đỏ đô, đỏ mận, đồng thau, xanh đá, xanh lục sẫm (ảnh so sánh trong `xem-thu-mau-nen/`).
 - **Những phần đã chuyển sang đen hoặc trắng theo yêu cầu:**
   - Khối liên hệ cuối trang: trắng.
   - Thẻ dịch vụ khi bấm hoặc rê chuột: đen.
@@ -62,8 +63,16 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
 - **Logo:** giữ nguyên màu đồng đỏ.
 
 **Bố cục**
-- Trang Thiết bị dùng bố cục đầu trang chia đôi (chữ bên trái, ảnh ghép bên phải).
+- Đầu trang Thiết bị dùng cùng bố cục với Nội thất, Công nghệ: chữ bên trái, khung tối liệt kê 5 danh mục bên phải (04/12/2026, người dùng chọn phương án B; bỏ ảnh ghép 3 sản phẩm và thẻ danh mục có ảnh vì lặp ảnh, lệch bố cục).
 - Tiêu đề lớn ở trang con tối đa 50px, nằm gọn 2 dòng trên máy tính. Trang chủ giữ cỡ lớn.
+- Mảng Nội thất luôn đứng trước Công nghệ: menu, chân trang và khối "Hai thế mạnh" (thẻ Nội thất nền tối, nổi bật).
+- Ảnh đầu trang chủ: phòng ngủ master (ảnh công trình thật), thay cho hình logo.
+- Tên hãng và địa danh nhiều chữ trong tiêu đề trang không bị ngắt dòng (build_pages.py tự thêm khoảng trắng không ngắt).
+- Trang thương hiệu có ảnh mẫu (12/15 trang): sau 1–2 sản phẩm có thêm ô "Cần xem thêm mẫu?" dẫn sang Zalo (nội dung mới, có bản tiếng Anh `brand.more.*`, do build_pages.py tạo). INAX, Panasonic, Senko không có ảnh mẫu nên không có ô này.
+- Tiêu đề lớn (H1) và đoạn mô tả đầu trang Nội thất, Thiết bị, Công nghệ được viết lại cho tự nhiên hơn (người dùng chọn phương án 2, 04/12/2026), nên cố ý khác site-goc: Nội thất "Thiết kế, thi công nội thất trọn gói tại Đồng Xoài"; Thiết bị "Thiết bị vệ sinh, thiết bị điện chính hãng, lắp tận nơi". Công nghệ cũng viết lại cùng giọng: "Phần mềm, chuyển đổi số và AI theo đúng quy trình của doanh nghiệp bạn". Nội dung nằm ở `COPY_OVERRIDES` trong build_pages.py, bản tiếng Anh ở `int.*`, `prod.*`, `tech.*` (title/lead) trong i18n-en.js; check_pages.py bỏ qua 6 phần này khi so sánh. <title>, meta description, JSON-LD giữ nguyên.
+- Ảnh sản phẩm đều nền trắng hoặc trong suốt. Ba ảnh bồn cầu Viglacera, chậu lavabo Viglacera, bồn cầu Enic E10 đã được tách nền (04/12/2026); ảnh gốc còn trong `site-goc/`.
+- Số điện thoại, email nằm trong câu: in đậm, gạch chân, vùng chạm khoảng 40px.
+- Bỏ 2 nút nổi Zalo, Gọi ở góc phải (theo yêu cầu, 04/12/2026); liên hệ qua nút trong trang và mục Liên hệ. Nút "Lên đầu trang" chỉ còn trên máy tính/tablet khi cuộn xuống, ẩn trên điện thoại. Link ở chân trang và đường dẫn "Trang chủ" có vùng chạm khoảng 44px.
 - Logo các hãng đứng yên:
   - Máy tính: xếp lưới 8 + 7 hoặc 5 × 3.
   - Điện thoại: một hàng vuốt ngang.
@@ -83,7 +92,8 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
   - quieter (bỏ trang trí thừa), optimize (phông tự lưu, ảnh nhẹ hơn khoảng 40%), polish (chữ không lẻ dòng, độ dài dòng dễ đọc).
 - [x] **Khối ảnh "Không gian đã hoàn thiện"** trên trang Nội thất: 9 ảnh (bếp, phòng ngủ, phòng khách, phòng tắm), đã chỉnh màu, làm nét, có trình xem ảnh phóng to.
 - [x] **Thanh menu** mới theo yêu cầu.
-- [x] **Màu:** đổi nền sang "Đá greige"; thử màu nhấn xanh petrol rồi đỏ đô.
+- [x] **Sửa lỗi layout (04/12/2026):** thứ tự Nội thất trước Công nghệ, ảnh công trình ở đầu trang chủ, nút nổi trên điện thoại, tên hãng ngắt dòng, vùng chạm link nhỏ, khoảng trống trên chân trang, viền lục giác còn sót màu hồng cũ.
+- [x] **Màu:** đổi nền sang "Đá greige"; thử nhiều màu nhấn, chốt **đỏ gạch** (04/12/2026).
 - [x] **Pháp lý:**
   - Đối chiếu chính sách bảo mật với luật hiện hành.
   - Kiểm tra nghĩa vụ đăng ký website và tên miền.
@@ -103,16 +113,8 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
    - Sửa Mục 6: bỏ "Google Fonts" và "Firebase Hosting" (không còn dùng).
    - Sửa Mục 4: câu "chủ động liên hệ được hiểu là đồng ý" (luật mới không chấp nhận đồng ý ngầm).
    - Ghi rõ thời hạn: phản hồi yêu cầu (2 ngày xác nhận; 10 / 15 / 20 ngày xử lý tuỳ loại) và báo cơ quan khi có sự cố trong 72 giờ.
-3. **Chốt màu nhấn:** giữ đỏ đô hay quay lại xanh petrol. Các chỗ còn màu nhấn:
-   - nút chính,
-   - ô icon khối "Giải pháp Công nghệ",
-   - dải kêu gọi liên hệ cuối trang,
-   - nút gọi nổi,
-   - icon chân trang,
-   - icon các thẻ dịch vụ lúc chưa bấm.
-4. **Quyết định các khối tối** (giữ đen ngả nâu `#1c1814` hay đổi sang đen than trung tính).
-5. **Đưa `site-moi/` lên hosting thật**, thay cho bản đang chạy. Chưa có kho mã (repository) GitHub cho bản mới.
-6. **Thử trên iPhone thật** các thay đổi gần đây (màu, khối ảnh, trình xem ảnh, thanh menu).
+3. **Đưa `site-moi/` lên hosting thật**, thay cho bản đang chạy. Chưa có kho mã (repository) GitHub cho bản mới.
+4. **Thử trên iPhone thật** các thay đổi gần đây (màu, khối ảnh, trình xem ảnh, thanh menu).
 
 **Nên làm (không bắt buộc)**
 - **Ảnh công trình** nên chụp lại hoặc chỉnh bằng Photoshop:
@@ -125,12 +127,10 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
   - Cân nhắc chuyển chủ thể tên miền từ cá nhân (Tạ Văn Vương) sang công ty, qua PA Việt Nam.
   - Bật tự gia hạn; tên miền hết hạn **15/04/2027**.
 - **SEO:** rút gọn 7 tiêu đề / mô tả hơi dài (trang chủ, Nội thất, Thiết bị, Aqara, Sơn Hà, Tân Á Đại Thành, Viglacera). Đây là nội dung gốc nên cần bạn đồng ý trước khi sửa.
-- **Đặt lại (reset) authtoken ngrok**, vì token đã được chia sẻ trong cuộc trò chuyện.
 - **Tài liệu thiết kế:** tạo file `DESIGN.md` ghi lại hệ thống thiết kế (màu, chữ, khoảng cách) để người sau dễ tiếp tục.
 - **Dọn thư mục `xem-thu-mau-nen/`** khi không cần ảnh so sánh nữa.
 
 ## 6. Cách xem web
 
-- **Trên máy:** chạy `python tools/serve.py 8090`, mở http://localhost:8090.
-- **Từ xa (tạm thời):** qua ngrok, link https://barmaid-anaconda-blinked.ngrok-free.dev. Link chỉ chạy khi máy tính, server trên máy và ngrok đang bật.
+- **Trên máy:** chạy `python3 tools/serve.py 8090` (Mac) hoặc `python tools/serve.py 8090` (Windows), mở http://localhost:8090.
 - **Nếu trình duyệt còn hiện bản cũ:** nhấn Ctrl+F5.

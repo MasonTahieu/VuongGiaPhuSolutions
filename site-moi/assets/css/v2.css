@@ -1,6 +1,6 @@
 /* ==========================================================
    Vuong Gia Phu Solutions – design v2
-   Stone greige + espresso + burgundy accent (trial 2026-10-28, petrol before; the copper and red stay only in the logo).
+   Stone greige + espresso + brick-red (terracotta) accent, chosen 2026-12-04 (berry and petrol tried before; the copper and red stay only in the logo).
    The accent tokens keep their old --copper* names so every rule follows them.
    ========================================================== */
 /* Self-hosted fonts (SIL Open Font License), subset to Latin + Vietnamese by tools/subset_fonts.py */
@@ -25,14 +25,13 @@
   --on-night: #e9e1d7;
   --on-night-muted: #a89d92;
 
-  --copper: #a33340;
-  --copper-ink: #7a1f2b;
-  --copper-light: #e39aa3;
-  --red: #b11f24;
-  --zalo: #0068ff;
+  --copper: #a4432c;
+  --copper-ink: #7e3121;
+  --copper-light: #eba58f;
+  --red: #a4432c;
 
-  --grad: linear-gradient(135deg, #93303b 0%, #6c1b26 100%);
-  --grad-text: linear-gradient(100deg, #a33340 0%, #7a1f2b 100%);
+  --grad: linear-gradient(135deg, #a4432c 0%, #7e3121 100%);
+  --grad-text: linear-gradient(100deg, #a4432c 0%, #7e3121 100%);
 
   --radius-lg: 28px;
   --radius: 20px;
@@ -60,7 +59,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
-a, button, summary { -webkit-tap-highlight-color: rgba(163, 51, 64, .15); }
+a, button, summary { -webkit-tap-highlight-color: rgba(164, 67, 44, .15); }
 a { color: var(--copper-ink); text-decoration: none; }
 h1, h2, h3 { color: var(--ink); margin: 0 0 .5em; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 p, li, dd, figcaption { text-wrap: pretty; }
@@ -97,7 +96,7 @@ html.i18n-pending body { visibility: hidden; }
 .skip-link:focus { left: 8px; }
 :focus-visible { outline: 2.5px solid var(--copper); outline-offset: 3px; border-radius: 6px; }
 /* Selected text takes the copper tint instead of the browser's blue; text keeps its own colour on light and dark */
-::selection { background: rgba(163, 51, 64, .28); }
+::selection { background: rgba(164, 67, 44, .28); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -174,11 +173,13 @@ html.i18n-pending body { visibility: hidden; }
   background: var(--paper);
 }
 .hero .container, .page-hero .container { position: relative; }
-.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 0 4px rgba(163, 51, 64, .14); }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 0 4px rgba(164, 67, 44, .14); }
 .hero h1 {
   margin: .4em 0 0; max-width: 14em;
   font-size: clamp(2.6rem, 6.6vw, 5.9rem); line-height: 1.02; letter-spacing: -.045em;
 }
+/* Keyword line inside the homepage h1: reads as an eyebrow above the slogan */
+.hero h1 .hero-kicker { display: flex; width: fit-content; margin: 0 0 clamp(14px, 1.6vw, 22px); font-family: var(--font); line-height: 1.4; }
 .hero-sub {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 56px;
   margin-top: clamp(24px, 3.5vw, 44px); padding-top: clamp(20px, 2.5vw, 28px); border-top: 1px solid var(--line);
@@ -201,8 +202,8 @@ html.i18n-pending body { visibility: hidden; }
 }
 .hero-mark { width: auto; height: 52%; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); }
 .hex-lines { position: absolute; top: 50%; left: 50%; height: 92%; width: auto; transform: translate(-50%, -50%); z-index: -1; }
-.hex-lines path { stroke: rgba(227, 154, 163, .28); stroke-width: .8; }
-.hex-lines path + path { stroke: rgba(227, 154, 163, .16); stroke-dasharray: 3 4; }
+.hex-lines path { stroke: rgba(235, 165, 143, .28); stroke-width: .8; }
+.hex-lines path + path { stroke: rgba(235, 165, 143, .16); stroke-dasharray: 3 4; }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 .hero-loc {
   position: absolute; left: 20px; bottom: 20px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
@@ -277,17 +278,17 @@ html.i18n-pending body { visibility: hidden; }
 .pillar-link .icon { transition: transform .3s var(--ease); }
 .pillar:hover .pillar-link .icon { transform: translateX(5px); }
 
-.pillar-tech { background: linear-gradient(165deg, var(--night-2) 0%, var(--night) 60%); color: var(--on-night-muted); }
-.pillar-tech h3 { color: #fff; }
-.pillar-tech .pillar-icon { background: var(--grad); color: #fff; }
-.pillar-tech .pillar-list { border-color: var(--night-line); }
-.pillar-tech .pillar-list li { color: var(--on-night); border-color: var(--night-line); }
-.pillar-tech .pillar-link { color: var(--copper-light); }
+.pillar-feature { background: linear-gradient(165deg, var(--night-2) 0%, var(--night) 60%); color: var(--on-night-muted); }
+.pillar-feature h3 { color: #fff; }
+.pillar-feature .pillar-icon { background: var(--grad); color: #fff; }
+.pillar-feature .pillar-list { border-color: var(--night-line); }
+.pillar-feature .pillar-list li { color: var(--on-night); border-color: var(--night-line); }
+.pillar-feature .pillar-link { color: var(--copper-light); }
 
-.pillar-interior { background: var(--sand); color: var(--ink-2); }
-.pillar-interior .pillar-icon { background: #fff; color: var(--copper-ink); box-shadow: var(--shadow-sm); }
-.pillar-interior .pillar-list li { color: var(--ink); border-color: var(--sand-2); }
-.pillar-interior .pillar-link { color: var(--ink); }
+.pillar-soft { background: var(--sand); color: var(--ink-2); }
+.pillar-soft .pillar-icon { background: #fff; color: var(--copper-ink); box-shadow: var(--shadow-sm); }
+.pillar-soft .pillar-list li { color: var(--ink); border-color: var(--sand-2); }
+.pillar-soft .pillar-link { color: var(--ink); }
 
 /* Equipment categories */
 .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
@@ -407,60 +408,23 @@ html.i18n-pending body { visibility: hidden; }
 .cta-band p { margin: 0; font-size: 1.05rem; }
 .cta-band .btn { flex-shrink: 0; }
 
-/* Split page hero (Thiết bị & Thương hiệu): text left, product collage right, photo cards for the categories.
-   Phones keep the chip row for the categories (see the phone pass) and show a shorter collage. */
-.page-index-thumb { display: none; }
-.hero-collage { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; height: clamp(300px, 32vw, 420px); }
-.hero-collage > div { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-sm); }
-.hero-collage > div:first-child { grid-row: 1 / span 2; background: linear-gradient(160deg, #2c251f 0%, var(--night) 70%); box-shadow: var(--shadow-lg); }
-.hero-collage img { position: absolute; inset: 12% 12% 18%; width: 76%; height: 70%; object-fit: contain; }
-.hero-collage > div:first-child img { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); }
-.hero-collage span { position: absolute; left: 16px; bottom: 14px; font-size: .8rem; font-weight: 600; color: var(--ink); }
-.hero-collage > div:first-child span { color: var(--on-night); }
-
-.page-hero-split .page-hero-inner { grid-template-columns: 1.05fr .95fr; align-items: center; column-gap: clamp(32px, 4vw, 56px); row-gap: clamp(40px, 5vw, 56px); }
-.page-hero-split h1 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); max-width: 13em; line-height: 1.12; }
-.page-hero-split .page-index { grid-column: 1 / -1; }
-
-@media (min-width: 761px) {
-  .page-hero-split .page-index { padding: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-  .page-hero-split .page-index-title { color: var(--muted); margin: 0 0 14px; }
-  .page-hero-split .page-index ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-  .page-hero-split .page-index a {
-    flex-direction: column; align-items: stretch; gap: 0; height: 100%; padding: 0; overflow: hidden;
-    border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--ink);
-    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
-  }
-  .page-hero-split .page-index a:hover { color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow); }
-  .page-hero-split .page-index-thumb { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--sand); }
-  .page-hero-split .page-index-thumb img { position: absolute; inset: 12%; width: 76%; height: 76%; object-fit: contain; mix-blend-mode: multiply; }
-  .page-hero-split .page-index a > svg.icon { display: none; }
-  .page-hero-split .page-index a > span[data-i18n] { padding: 12px 14px 14px; font-size: .92rem; font-weight: 600; line-height: 1.35; }
-}
-
-@media (max-width: 1024px) {
-  .page-hero-split .page-hero-inner { grid-template-columns: minmax(0, 1fr); }
-  .page-hero-split h1 { max-width: none; }
-}
-
-@media (max-width: 760px) {
-  .hero-collage { height: 240px; gap: 10px; }
-  .hero-collage > div { border-radius: var(--radius); }
-  .hero-collage span { left: 12px; bottom: 10px; font-size: .75rem; }
-}
 
 /* ---------- Products page (Thiết bị & Thương hiệu) ---------- */
 .label { margin: 0 0 16px; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-.category-head { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 64px; align-items: end; margin-bottom: clamp(20px, 3vw, 32px); }
-.category-title { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-.category-icon {
-  order: -1; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
-  background: var(--night); color: #fff;
+/* One left edge: small tinted icon badge, then the heading, then the description; a hairline closes the head */
+.category-head {
+  display: grid; grid-template-columns: 1fr; gap: 14px;
+  padding-bottom: clamp(20px, 2.6vw, 28px); margin-bottom: clamp(20px, 2.6vw, 28px); border-bottom: 1px solid var(--line);
 }
-.category-icon .icon { width: 24px; height: 24px; }
-.category-title h2 { flex-basis: 100%; margin: 10px 0 0; }
-.category-head > p { margin: 0; color: var(--muted); max-width: 40em; }
+.category-title { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.category-icon {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: rgba(164, 67, 44, .1); color: var(--copper);
+}
+.category-icon .icon { width: 22px; height: 22px; }
+.category-title h2 { margin: 0; }
+.category-head > p { margin: 0; color: var(--muted); max-width: 64ch; font-size: 1.02rem; line-height: 1.7; }
 
 /* Sample products: one horizontal row per category, scrolls sideways when there are more than fit */
 .gallery-grid {
@@ -515,8 +479,8 @@ html.i18n-pending body { visibility: hidden; }
 .section-dark h2 { color: #fff; }
 .section-dark .eyebrow { color: var(--copper-light); }
 .section-dark .svc { background: rgba(255, 255, 255, .035); border-color: var(--night-line); }
-.section-dark .svc:hover { background: rgba(255, 255, 255, .06); border-color: rgba(227, 154, 163, .35); }
-.section-dark .svc-icon { background: rgba(227, 154, 163, .12); color: var(--copper-light); }
+.section-dark .svc:hover { background: rgba(255, 255, 255, .06); border-color: rgba(235, 165, 143, .35); }
+.section-dark .svc-icon { background: rgba(235, 165, 143, .12); color: var(--copper-light); }
 .section-dark .svc h3 { color: #fff; }
 .section-dark .svc p { color: var(--on-night-muted); }
 .section-dark + .section { padding-top: clamp(72px, 9vw, 120px); }
@@ -549,8 +513,8 @@ html.i18n-pending body { visibility: hidden; }
   position: relative; display: grid; place-items: center; height: clamp(220px, 24vw, 300px); overflow: hidden; isolation: isolate;
   border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg);
 }
-.brand-logo-card .hex-lines path { stroke: rgba(163, 51, 64, .22); }
-.brand-logo-card .hex-lines path + path { stroke: rgba(163, 51, 64, .12); }
+.brand-logo-card .hex-lines path { stroke: rgba(164, 67, 44, .22); }
+.brand-logo-card .hex-lines path + path { stroke: rgba(164, 67, 44, .12); }
 .brand-logo-card img { width: 62%; height: 96px; object-fit: contain; }
 .brand-wordmark { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
 
@@ -587,7 +551,7 @@ html.i18n-pending body { visibility: hidden; }
   display: inline-flex; padding: .5em 1em; border-radius: 999px; font-size: .9rem; font-weight: 500;
   color: var(--on-night); background: rgba(255, 255, 255, .06); border: 1px solid var(--night-line); transition: background-color .2s, color .2s, border-color .2s;
 }
-.brand-links a:hover { color: #fff; background: rgba(227, 154, 163, .16); border-color: rgba(227, 154, 163, .45); }
+.brand-links a:hover { color: #fff; background: rgba(235, 165, 143, .16); border-color: rgba(235, 165, 143, .45); }
 .brand-aside .disclaimer { margin-top: 18px; }
 
 /* ---------- Privacy policy (text copied verbatim from the original; only the look is new) ---------- */
@@ -630,7 +594,7 @@ html.i18n-pending body { visibility: hidden; }
   transform: rotate(45deg); background: var(--copper);
 }
 .prose strong { color: var(--ink); font-weight: 600; }
-.prose a { color: var(--copper-ink); text-decoration: underline; text-decoration-color: rgba(122, 31, 43, .35); text-underline-offset: 3px; }
+.prose a { color: var(--copper-ink); text-decoration: underline; text-decoration-color: rgba(126, 49, 33, .35); text-underline-offset: 3px; }
 .prose a:hover { color: var(--copper); text-decoration-color: currentColor; }
 
 /* ---------- Contact ---------- */
@@ -651,7 +615,7 @@ html.i18n-pending body { visibility: hidden; }
   background: rgba(255, 255, 255, .035); border: 1px solid var(--night-line); color: var(--on-night);
   transition: background-color .2s, border-color .2s;
 }
-a.contact-item:hover { background: rgba(255, 255, 255, .07); border-color: rgba(227, 154, 163, .4); color: #fff; }
+a.contact-item:hover { background: rgba(255, 255, 255, .07); border-color: rgba(235, 165, 143, .4); color: #fff; }
 .contact-item > span:last-child { display: flex; flex-direction: column; min-width: 0; }
 .contact-item small { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--on-night-muted); }
 .contact-item strong { font-weight: 500; font-size: .95rem; line-height: 1.45; color: #fff; overflow-wrap: break-word; }
@@ -695,8 +659,6 @@ a.contact-item:hover { background: rgba(255, 255, 255, .07); border-color: rgba(
 }
 .fab:hover { transform: scale(1.08); color: #fff; }
 .fab .icon { width: 22px; height: 22px; }
-.fab-zalo { background: var(--zalo); }
-.fab-phone { background: var(--grad); }
 .fab-top { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .fab-top:hover { color: var(--ink); }
 
@@ -783,6 +745,7 @@ a.contact-item:hover { background: rgba(255, 255, 255, .07); border-color: rgba(
   .gallery-grid { grid-auto-columns: 42%; gap: 10px; margin: 0 -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
   .category-head { gap: 10px; }
   .category-head > p { font-size: .94rem; }
+  .category-title { gap: 14px; }
   .checklist { grid-template-columns: 1fr; }
   .checklist li { font-size: .9rem; padding: 7px 0; }
   .category-card { padding: 22px; }
@@ -934,10 +897,6 @@ a.contact-item:hover { background: rgba(255, 255, 255, .07); border-color: rgba(
   .hero::before, .page-hero::before { display: none; }
   .hero-loc, .tile-mark-loc { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(28, 24, 20, .8); }
   .hero-mark { filter: none; }
-  .hero-collage > div:first-child img { filter: none; }
-  .hero-collage > div:first-child { box-shadow: var(--shadow); }
-  .page-index-thumb { background: #fff !important; }
-  .page-index-thumb img { mix-blend-mode: normal !important; }
   .marquee { overflow-x: auto; scrollbar-width: none; }
   .marquee::-webkit-scrollbar { display: none; }
   .marquee-track { display: flex; gap: 40px; width: max-content; padding-right: 16px; }
@@ -962,7 +921,7 @@ h1, .hero h1, .page-hero h1, .policy-hero h1 { font-family: var(--font-display);
 /* ---------- Quieter pass (2026-10-28) ----------
    Flat surfaces instead of spotlights and grid lines, icons beside their headings, still brand logos,
    neutral shadows, contact details set as a list rather than cards inside a card. */
-.hero-media-main, .pillar-tech { background: var(--night); }
+.hero-media-main, .pillar-feature { background: var(--night); }
 .cta-band, .category-icon { box-shadow: none; }
 
 /* Icon beside the heading, not stacked above it */
@@ -981,9 +940,6 @@ h1, .hero h1, .page-hero h1, .policy-hero h1 { font-family: var(--font-display);
 .feature, .feature:nth-child(even) { flex-direction: row; align-items: flex-start; gap: 18px; }
 .feature::after { content: none; }
 .feature-icon { flex-shrink: 0; }
-
-.category-title { flex-wrap: nowrap; gap: 16px; }
-.category-title h2 { flex-basis: auto; margin: 0; }
 
 /* Contact details: one list with hairlines; the phone number leads in copper */
 .contact-info { gap: 0 32px; }
@@ -1062,3 +1018,55 @@ a.contact-item:hover strong { text-decoration: underline; text-underline-offset:
 @media (max-width: 760px) {
   .project-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
 }
+
+/* ---------- Layout fixes (2026-12-04) ---------- */
+/* Less empty space between the last section and the footer */
+.site-footer { margin-top: clamp(40px, 5vw, 64px); }
+
+/* Breadcrumb links: a taller tap area without moving the layout */
+.breadcrumb a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+
+@media (max-width: 760px) {
+  /* Two floating buttons are enough on phones; the sticky header and the logo already lead back up,
+     and a third button covered text and cards on the right edge */
+  .fab-top { display: none !important; }
+
+  /* Footer links: 44px tap height for older visitors, same visual rhythm */
+  .footer-links, .footer-contact { gap: 0; }
+  .footer-links a, .footer-contact a, .footer-contact > span { padding: 10px 0; }
+}
+
+/* Phone numbers and emails inside sentences (FAQ answers, privacy policy): marked as links, easy to tap.
+   Vertical padding on an inline link enlarges the tap area without moving the lines of text. */
+:is(p, li) > a:is([href^="tel:"], [href^="mailto:"]) {
+  padding: 10px 2px; margin: 0 -2px; font-weight: 600; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: rgba(126, 49, 33, .35); text-underline-offset: 3px;
+}
+:is(p, li) > a:is([href^="tel:"], [href^="mailto:"]):hover { text-decoration-color: currentColor; }
+
+/* Brand pages: "Cần xem thêm mẫu?" contact tile fills the row after the 1-2 sample products */
+.product-more {
+  display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 18px; scroll-snap-align: start;
+  border: 1.5px dashed var(--sand-2); background: var(--sand); color: var(--ink-2); font-size: .88rem; line-height: 1.55;
+  transition: border-color .2s, background-color .2s;
+}
+.product-more strong { font-size: 1.02rem; line-height: 1.35; color: var(--ink); }
+.product-more .pm-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--copper-ink); margin-bottom: 6px; }
+.product-more .pm-icon .icon { width: 22px; height: 22px; }
+.product-more .pm-go { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: .4em; font-weight: 600; color: var(--copper-ink); }
+.product-more .pm-go .icon { width: 1em; height: 1em; transition: transform .3s var(--ease); }
+.product-more:hover { border-color: var(--copper); background: #efede8; color: var(--ink-2); }
+.product-more:hover .pm-go .icon { transform: translateX(4px); }
+/* desktop: 3 columns */
+.brand-gallery.count-1 .product-more { grid-column: span 2; }
+@media (max-width: 1024px) {
+  /* tablet: 4 columns */
+  .brand-gallery.count-1 .product-more { grid-column: span 3; }
+  .brand-gallery.count-2 .product-more { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  /* phone: sideways scroller, the tile is twice a card's width so its text stays short */
+  .brand-gallery .product-more, .brand-gallery.count-1 .product-more, .brand-gallery.count-2 .product-more { grid-column: span 2; padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .product-more:hover .pm-go .icon { transform: none; } }
+
