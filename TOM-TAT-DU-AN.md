@@ -133,8 +133,8 @@ Mỗi lần sửa khung trang chủ (`site-moi/index.html`) hoặc CSS, chạy l
    - Sửa Mục 4: câu "chủ động liên hệ được hiểu là đồng ý" (luật mới không chấp nhận đồng ý ngầm).
    - Ghi rõ thời hạn: phản hồi yêu cầu (2 ngày xác nhận; 10 / 15 / 20 ngày xử lý tuỳ loại) và báo cơ quan khi có sự cố trong 72 giờ.
 3. **Đưa `site-moi/` lên hosting thật**, thay cho bản đang chạy (web thật vẫn là bản cũ).
-   - Kho mã GitHub: `MasonTahieu/VuongGiaPhuSolutions`. Bản mới nằm ở nhánh `thiet-ke-do-gach` (đẩy lên 04/12/2026), **chưa gộp vào `main`**.
-   - Các sửa ngày 05/12/2026 (khôi phục nút Zalo/Gọi, lưới ảnh mẫu trang Thiết bị, ảnh Sơn Hà và Hoa Sen, `DESIGN.md`, các sửa theo audit giao diện) **mới có trên máy, chưa đẩy lên GitHub**.
+   - Kho mã GitHub: `MasonTahieu/VuongGiaPhuSolutions`. Bản mới nằm ở nhánh `thiet-ke-do-gach`. Commit 04/12/2026 (4bc73e4) đã được gộp vào `main` qua PR #1.
+   - Các sửa ngày 05/12/2026 (nút Zalo/Gọi, lưới ảnh trang Thiết bị, sửa theo audit, mô tả đầu mục, `DESIGN.md`) đã đẩy lên nhánh `thiet-ke-do-gach` (commit 284431f), **chưa gộp vào `main`**: cần mở PR mới từ nhánh này vào `main`.
    - Thư mục này trên máy không phải kho git: muốn đẩy lên thì chép sang một bản clone của kho rồi commit ở đó.
 4. **Thử trên iPhone thật** các thay đổi gần đây (màu, khối ảnh, trình xem ảnh, thanh menu).
 
